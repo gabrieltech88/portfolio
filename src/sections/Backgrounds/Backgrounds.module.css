@@ -1,131 +1,73 @@
-.backgrounds {
+.education { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 32px; }
+.degrees { padding-top: 24px; }
+.languages {
+    padding: 23px;
+    border: var(--border-primary);
+    border-radius: 17px;
+    background: var(--color-background-section);
+    align-self: start;
+}
+.minorHead { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding-bottom: 18px; }
+.minorHead h3 { font: 400 clamp(1.0625rem, 2vw, 1.5rem)/1.14 var(--font-family-orbitron); letter-spacing: -.025em; }
+.minorHead p { font-size: .875rem; color: var(--color-text-secondary); margin-top: 7px; }
+.minorHead > span { white-space: nowrap; padding-top: 5px; }
+.block { margin-top: 55px; }
+.certifications, .courses { display: grid; gap: 14px; }
+.certifications { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.courses { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.certification {
     display: flex;
     flex-direction: column;
-    gap: 3rem;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 27px;
+    background: radial-gradient(ellipse 95% 106% at 78% 119%, var(--ambient-surface-cool), transparent 96%), var(--color-background-section);
+    border: var(--border-primary);
+    border-radius: 17px;
+    transition: border-color .3s, translate .3s;
 }
-
-.backgrounds .degreesAndLanguages {
-    display: grid;
-    grid-template-columns: repeat(23, 1fr);
-    gap: 3rem;
-}
-
-.backgrounds .degreesAndLanguages > .degrees {
-    grid-column: span 15;
+.certification:hover, .certification:focus-within { border-color: var(--color-text-muted); translate: 0 -2px; }
+.certHeader { display: flex; align-items: center; gap: 16px; }
+.microsoftMark { width: 29px; height: 29px; flex: none; overflow: hidden; }
+.microsoftMark img { max-width: none; width: auto; height: 100%; }
+.certHeader h4 { font: 400 1.5rem/1.14 var(--font-family-orbitron); margin-bottom: 4px; letter-spacing: -.025em; }
+.certHeader p, .certDescription { color: var(--color-text-secondary); font-size: .8125rem; }
+.certDescription { font-size: .875rem; }
+.material {
     display: flex;
-    flex-direction: column;
-    gap: var(--spacing-32);
-}
-
-.backgrounds .degreesAndLanguages > .languages {
-    grid-column: span 8;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-32);
-}
-
-.backgrounds .degreesAndLanguages > .languages > .cardsLanguages {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-12);
-}
-
-
-.backgrounds .degreesAndLanguages  .header {
-    display: flex;
-    flex-direction: row;
-    gap: var(--radius-12);
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
-}
-
-.backgrounds .degreesAndLanguages  .header .containerIcon {
-    display: flex;
-    background-color: var(--color-border-primary);
-    height: 2rem;
-    width: 2rem;
-    border-radius: var(--radius-8);
-    color: var(--color-text-primary);
-    align-items: center;
-    justify-content: center;
-}
-
-.backgrounds .degreesAndLanguages  .header > h1 {
-    font-size: var(--font-size-24);
-    font-weight: 600;
-    font-family: var(--font-family-orbitron);
-    color: var(--color-text-primary);
-}
-
-.backgrounds .courses {
-    padding-top: 3rem;
-    border-top: 1px solid var(--color-border-secondary);
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-32);
-}
-
-.backgrounds .courses > .header  {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-8);
-}
-
-.backgrounds .courses > .header > h2 {
-    color: var(--color-text-primary);
-    font-weight: 500;
-    font-size: var(--font-size-20);
-    font-family: var(--font-family-orbitron);
-    line-height: 28px;
-}
-
-.backgrounds .courses > .header > h3 {
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: var(--border-primary);
     color: var(--color-text-secondary);
-    font-size: var(--font-size-16);
-    font-family: var(--font-family-geist);
-    line-height: 24px;
+    font-size: .75rem;
 }
-
-.backgrounds .courses .cardsCourses {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: var(--spacing-16);
-}
-
-.backgrounds .linkToPageCourses {
-    display: flex;
+.materialStatus { padding: 8px 14px; border: var(--border-primary); border-radius: 30px; background: var(--color-background-raised); }
+.library {
+    display: inline-flex;
+    flex: none;
     align-items: center;
-    gap: var(--spacing-8);
-    font-size: var(--font-size-16);
-    font-weight: 600;
-    font-family: var(--font-family-geist);
-    color: var(--color-primary);
-    text-decoration: none;
-    transition: all 0.3s ease;
-    background-color: transparent;
-    border: none;
-    width: fit-content;
+    gap: 4px;
+    border: 0;
+    padding: 3px 0;
+    background: transparent;
+    color: var(--accent);
+    font: 500 .875rem/1.4 var(--font-family-space);
 }
-
-.backgrounds .linkToPageCourses:hover {
-    gap: var(--spacing-16);
-    color: #fd8024;
+.library { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.library:hover { text-decoration: underline; }
+@media (max-width: 980px) {
+    .education { gap: 20px; }
+    .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-@media (max-width: 768px) { 
-    .backgrounds {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .backgrounds .degreesAndLanguages {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .backgrounds .courses .cardsCourses {
-        display: flex;
-        flex-direction: column;
-    }
+@media (max-width: 760px) {
+    .education, .certifications { grid-template-columns: minmax(0, 1fr); }
+    .degrees { padding-top: 0; }
+    .minorHead { flex-wrap: wrap; }
+    .block { margin-top: 36px; }
+    .certification { padding: 20px; }
 }
-

@@ -1,21 +1,10 @@
-#headerSection {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: var(--spacing-16);
-    flex-wrap: wrap;
+.heading { margin-bottom: 34px; }
+.heading h2 {
+    margin-block: 15px 12px;
+    font: 400 clamp(2rem, 4.6vw, 3.875rem)/1.14 var(--font-family-orbitron);
+    letter-spacing: -.025em;
 }
-
-#headerSection h1 {
-    color: var(--color-text-primary);
-    font-size: var(--font-size-24);
-    font-family: var(--font-family-orbitron);
-    font-weight: 600;
-    
-}
-
-#headerSection h2 {
-    font-size: var(--font-size-16);
-    font-family: var(--font-family-geist);
-    color: var(--color-text-secondary);
-}
+.line { display: block; overflow: clip; padding-bottom: .075em; margin-bottom: -.075em; }
+.line > span { display: block; }
+.heading em { color: var(--accent); font-style: normal; }
+.subtitle { max-width: 600px; color: var(--color-text-secondary); }

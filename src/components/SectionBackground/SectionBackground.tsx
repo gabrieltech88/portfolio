@@ -1,17 +1,12 @@
-import styles from "./SectionBackground.module.css"
+import type { ReactNode } from "react";
+import styles from "./SectionBackground.module.css";
 
 interface SectionBackgroundProps {
-    children: React.ReactNode,
-    id: string 
-    className: string
+    children: ReactNode;
+    id: string;
+    className?: string;
 }
 
-function SectionBackground({ children, id, className }: SectionBackgroundProps) {
-    return(
-            <section id={id} className={`${styles.sectionBackground} ${className}`}>
-            {children}
-        </section>
-    )
+export default function SectionBackground({ children, id, className = "" }: SectionBackgroundProps) {
+    return <section id={id} tabIndex={-1} className={styles.sectionBackground + " " + className}>{children}</section>;
 }
-
-export default SectionBackground;

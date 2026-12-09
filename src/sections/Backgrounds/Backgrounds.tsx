@@ -1,138 +1,113 @@
-import SectionBackground from "@/components/SectionBackground/SectionBackground.tsx";
-import styles from "./Backgrounds.module.css";
-import { RiGraduationCapLine } from "react-icons/ri";
-import { FaArrowRight } from "react-icons/fa";
-import { TbWorld } from "react-icons/tb";
-import Degree from "@/components/Degree/Degree.tsx";
-import Language from "@/components/Language/Language.tsx";
-import Course from "@/components/Course/Course.tsx";
 import { useRef } from "react";
-import CoursesModal from "@/components/CoursesModal/CoursesModal.tsx";
+import { LuArrowUpRight, LuDownload } from "react-icons/lu";
+import ActionLink from "@/components/ActionLink/ActionLink";
+import SectionBackground from "@/components/SectionBackground/SectionBackground";
+import HeaderSection from "@/components/HeaderSection/HeaderSection";
+import Degree from "@/components/Degree/Degree";
+import Language from "@/components/Language/Language";
+import Course from "@/components/Course/Course";
+import CoursesModal from "@/components/CoursesModal/CoursesModal";
+import microsoft from "@/assets/microsoft-trimmed-small.png?no-inline";
+import descomplica from "@/assets/descomplica-trimmed-small.png?no-inline";
+import esamc from "@/assets/esamc-light.png";
+import fortec from "@/assets/fortec-praia-grande-light.png";
+import styles from "./Backgrounds.module.css";
 
-function Backgrounds() {
-    const degrees = [
-        {
-            course: "Engenharia de Software",
-            institution: "Descomplica Faculdade Digital",
-            description1: "2026 - 2028",
-            inProgess: true,
-            last: false,
-        },
+const highlights = [
+    "Tópicos avançados em .NET",
+    "Arquitetura de Microsserviços e RabbitMQ com .NET",
+    "Explore React com JavaScript e TypeScript",
+    "Testes em .NET",
+];
 
-        {
-            course: "Engenharia da Computação",
-            institution: "ESAMC Santos",
-            description1: "2025",
-            description2: "1 ano cursado",
-            inProgess: false,
-            last: false,
-        },
-
-        {
-            course: "Técnico em Mecatrônica",
-            institution: "Fortec",
-            description1: "2021",
-            description2: "1 ano cursado",
-            inProgess: false,
-            last: false,
-
-        },
-
-        {
-            course: "Ensino Médio",
-            institution: "Escola Celestin Freinet",
-            description1: "2023",
-            description2: "Completo",
-            inProgess: false,
-            last: true
-        },
-    ]
-    const languages = [
-        {
-            country: "Inglês",
-            isoCode: "US",
-            fluency: "INTERMEDIÁRIO"
-        },
-        {
-            country: "Português",
-            isoCode: "BR",
-            fluency: "NATIVO"
-        }
-    ]
-    const courses = [
-        {
-            name: "Tópicos avançados em .NET",
-            institution: "Alura"
-        },
-        {
-            name: "Arquitetura de Microsserviços e RabbitMQ com .NET",
-            institution: "Alura"
-        },
-        {
-            name: "Explore React com JavaScript e TypeScript",
-            institution: "Alura"
-        },
-        {
-            name: "Testes em .NET",
-            institution: "Alura"
-        }
-    ]
-
-  
-    const dialogRef = useRef<HTMLDialogElement>(null);
-    function openModal() {
-        dialogRef.current?.showModal();
-   
-    }
-    
-    return (
-        <SectionBackground id="background" className={styles.backgrounds}>
-            <div className={styles.degreesAndLanguages}>
-                <div className={styles.degrees}>
-                    <div className={styles.header}>
-                        <div className={styles.containerIcon}>
-                            <RiGraduationCapLine className={styles.icon} size={20}/>
-                        </div>
-                        <h1>Formação</h1>
-                    </div>
-                    <div>
-                        {degrees.map(degree => (
-                            <Degree last={degree.last} course={degree.course} inProgress={degree.inProgess} institution={degree.institution} description1={degree.description1} description2={degree.description2} />
-                        ))}
-                    </div>
-                </div>
-                <div className={styles.languages}>
-                    <div className={styles.header}>
-                        <div className={styles.containerIcon}>
-                            <TbWorld className={styles.icon} size={20}/>
-                        </div>
-                        <h1>Idiomas</h1>
-                    </div>
-                    <div className={styles.cardsLanguages}>
-                        {languages.map(language => (
-                            <Language isoCode={language.isoCode} country={language.country} fluency={language.fluency} />
-                        ))}
-                    </div>
-                </div>
-            </div>
-            <div className={styles.courses}>
-                <div className={styles.header} >
-                    <h2>Formação complementar</h2>
-                    <h3>Cursos e especializações que complementam minha formação técnica</h3>
-                </div>
-                <div className={styles.cardsCourses}>
-                    {courses.map(course => (
-                        <Course name={course.name} institution={course.institution} />
-                    ))}
-                </div>
-                <button className={styles.linkToPageCourses} onClick={openModal}>Ver todos os cursos <FaArrowRight size={18} strokeWidth={0.5}/> </button>
-            </div>
-
-        
-            <CoursesModal  dialogRef={dialogRef}/>
-            
-        </SectionBackground>
-    )
+interface Certification {
+    code: string;
+    title: string;
+    description: string;
+    material?: string;
 }
 
-export default Backgrounds;
+const certifications: Certification[] = [
+    {
+        code: "AZ-900",
+        title: "Microsoft Azure Fundamentals",
+        description: "Fundamentos de computação em nuvem, serviços Azure, segurança e governança.",
+    },
+    {
+        code: "AI-103",
+        title: "Engenharia de IA no Azure",
+        description: "Engenharia de IA, modelos generativos, agentes e Microsoft Foundry.",
+    },
+];
+
+export default function Backgrounds() {
+    const dialogRef = useRef<HTMLDialogElement>(null);
+    const triggerRef = useRef<HTMLButtonElement>(null);
+
+    return (
+        <SectionBackground id="background">
+            <HeaderSection index="06 / Formação" title="Aprendizado" secondLine="contínuo" subtitle="Formação acadêmica, idiomas e especialização técnica." />
+            <div className={styles.education}>
+                <div className={styles.degrees}>
+                    <div className={styles.minorHead}>
+                        <h3>Formação acadêmica</h3>
+                        <span className="editorial-note" aria-hidden>03 / Instituições</span>
+                    </div>
+                    <Degree course="Engenharia de Software" institution="Descomplica Faculdade Digital" period="2026 – 2028" logo={descomplica} inProgress />
+                    <Degree course="Engenharia da Computação" institution="ESAMC Santos" period="2025" logo={esamc} details="1 ano cursado" />
+                    <Degree course="Técnico em Mecatrônica" institution="Fortec" period="2021" logo={fortec} details="1 ano cursado" />
+                </div>
+                <aside className={styles.languages} aria-labelledby="languages-title" data-reveal>
+                    <div className={styles.minorHead}>
+                        <h3 id="languages-title">Idiomas</h3>
+                        <span className="editorial-note" aria-hidden>02 / Idiomas</span>
+                    </div>
+                    <Language isoCode="BR" country="Português" fluency="Nativo" />
+                    <Language isoCode="US" country="Inglês" fluency="Intermediário" />
+                </aside>
+            </div>
+            <div className={styles.block}>
+                <div className={styles.minorHead} data-reveal>
+                    <div>
+                        <h3>Certificações em preparação</h3>
+                        <p>Aprofundando conhecimentos em computação em nuvem e engenharia de inteligência artificial.</p>
+                    </div>
+                    <span className="editorial-note" aria-hidden>02 / Trilhas</span>
+                </div>
+                <div className={styles.certifications}>
+                    {certifications.map(certification => (
+                        <article key={certification.code} className={styles.certification} data-reveal>
+                            <div className={styles.certHeader}>
+                                <span className={styles.microsoftMark}><img src={microsoft} alt="Microsoft" loading="lazy" /></span>
+                                <div><h4>{certification.code}</h4><p>{certification.title}</p></div>
+                            </div>
+                            <span className="status">Em preparação</span>
+                            <p className={styles.certDescription}>{certification.description}</p>
+                            <div className={styles.material}>
+                                <span>Material de estudos</span>
+                                {certification.material
+                                    ? <ActionLink variant="ghost" href={certification.material} download icon={<LuDownload aria-hidden />}>Baixar material</ActionLink>
+                                    : <span className={styles.materialStatus}>Em breve</span>}
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </div>
+            <div className={styles.block}>
+                <div className={styles.minorHead}>
+                    <div>
+                        <h3>Formação complementar</h3>
+                        <p>Cursos e especializações que complementam minha formação técnica.</p>
+                    </div>
+                    <button ref={triggerRef} type="button" className={styles.library} onClick={() => dialogRef.current?.showModal()}>
+                        Ver todos os cursos <LuArrowUpRight aria-hidden />
+                    </button>
+                </div>
+                <div className={styles.courses}>
+                    {highlights.map((name, index) => <Course name={name} key={name} institution="Alura" number={String(index + 1).padStart(2, "0")} />)}
+                </div>
+            </div>
+            <CoursesModal dialogRef={dialogRef} onClose={() => triggerRef.current?.focus({ preventScroll: true })} />
+        </SectionBackground>
+    );
+}

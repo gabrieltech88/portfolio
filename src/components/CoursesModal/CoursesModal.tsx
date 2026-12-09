@@ -1,132 +1,95 @@
-import {type RefObject, useContext} from "react";
+import { useId, useState, type RefObject } from "react";
+import { LuX } from "react-icons/lu";
+import descomplica from "@/assets/descomplica-trimmed-small.png?no-inline";
+import fiberschool from "@/assets/fiberschool-trimmed-small.png?no-inline";
+import alura from "@/assets/alura-trimmed-small.png?no-inline";
+import { areas, courses, institutions } from "./courses";
 import styles from "./CoursesModal.module.css";
-import { GrCertificate } from "react-icons/gr";
-import { IoIosCloseCircleOutline } from "react-icons/io";
-import descomplica from "@/assets/descomplica-trimmed.png";
-import descomplicaDark from "@/assets/descomplica-trimmed-dark.png";
-import fiberschool from "@/assets/fiberschool-trimmed.png";
-import microsoft from "@/assets/microsoft-trimmed.png";
-import microsoftDark from "@/assets/microsoft-trimmed-dark.png";
-import alura from "@/assets/alura-trimmed.png";
-import aluraDark from "@/assets/alura-trimmed-dark.png";
 
-import {ThemeContext} from "@/context/ThemeContext.tsx";
-
-
+function normalize(text: string) {
+    return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR");
+}
 
 interface CoursesModalProps {
-    dialogRef: RefObject<HTMLDialogElement | null>
+    dialogRef: RefObject<HTMLDialogElement | null>;
+    onClose: () => void;
 }
 
-function CoursesModal({dialogRef}: CoursesModalProps) {
-    const aluraCourses = [
-        "Arquitetura .NET: da codificação ao deploy na nuvem",
-        "Tópicos avançados em .NET",
-        "Microsserviços e RabbitMQ com .NET",
-        "ASP.NET Core: aplicações com C#, .NET, Entity Framework e LINQ",
-        "Boas práticas em C#",
-        "C# com Orientação a Objetos",
-        "C# Coleções, Arquivos e Bibliotecas",
-        "React com JavaScript + TypeScript",
-        "Começando em DevOps",
-        "Consultas com MySQL",
-        "Git e GitHub: compartilhando e colaborando em projetos",
-        "APIs com Node.js e Express",
-        "Autenticação, testes e segurança em Node.js",
-        "JavaScript com foco no back-end",
-        "Redes de computadores",
-        "Linux",
-        "Ferramentas essenciais para Devs",
-        "Aplicações web com HTML, CSS e JavaScript",
-        "CSS: aprofunde estilos",
-        "HTML e CSS para projetos web 2",
-        "HTML e CSS para projetos web 1",
-        "Figma",
-        "Meta ADS"
-    ];
-    const fiberschoolCourses = [
-        "TCP/IP: Intermediário",
-        "TCP/IP: Básico",
-    ]
-    const descomplicaCourses = [
-        "User Experience",
-        "Programming Basics",
-        "Object-Oriented Developer"
-    ]
-
-    const context = useContext(ThemeContext);
-
-    if (!context) {
-        throw new Error("ThemeToggle deve estar dentro de ThemeProvider");
-    }
-
-    const { theme } = context;
-    
-    function closeModal() {
-        dialogRef.current?.close();
-    }
+export default function CoursesModal({ dialogRef, onClose }: CoursesModalProps) {
+    const [query, setQuery] = useState("");
+    const [institution, setInstitution] = useState("");
+    const [area, setArea] = useState("");
+    const titleId = useId();
+    const logos = {
+        Alura: alura,
+        FiberSchool: fiberschool,
+        Descomplica: descomplica,
+    };
+    const search = normalize(query.trim());
+    const results = courses.filter(course =>
+        (!institution || course.institution === institution)
+        && (!area || course.area === area)
+        && normalize([course.name, course.institution, course.area].join(" ")).includes(search),
+    );
 
     return (
-        <dialog ref={dialogRef} id={styles.coursesModal}>
+        <dialog
+            ref={dialogRef}
+            className={styles.modal}
+            aria-labelledby={titleId}
+            onClose={onClose}
+            onKeyDown={event => {
+                if (event.key === "Escape" && !event.defaultPrevented) {
+                    event.preventDefault();
+                    event.currentTarget.close();
+                }
+            }}
+        >
             <div className={styles.header}>
                 <div>
-                    <GrCertificate className={styles.icon} size={20}/>
-                    <span>Cursos & Certificações</span>
+                    <p className="eyebrow">Formação complementar</p>
+                    <h2 id={titleId}>Biblioteca de cursos</h2>
                 </div>
-                <IoIosCloseCircleOutline onClick={closeModal} className={styles.closeModal} size={24}/>
+                <button type="button" className="icon-button" aria-label="Fechar biblioteca" onClick={() => dialogRef.current?.close()}>
+                    <LuX aria-hidden />
+                </button>
             </div>
-            <div className={styles.content}>
-                <div className={`${styles.plataform} ${styles.alura}`}>
-                    <div className={styles.containerImage}>
-                        <img src={theme  === "dark" ? aluraDark : alura } />
-                    </div>
-                    <div className={styles.courses}>
-                        {aluraCourses.map((course) => (
-                            <div className={styles.course}>
-                                <div className={styles.circle}/>
-                                <span>{course}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                <div className={`${styles.plataform} ${styles.microsoft}`}>
-                    <div className={styles.containerImage}>
-                        <img src={theme  === "dark" ? microsoftDark : microsoft } />
-                    </div>
-                </div>
-
-                <div className={`${styles.plataform} ${styles.descomplica}`}>
-                    <div className={styles.containerImage}>
-                        <img src={theme  === "dark" ? descomplicaDark : descomplica } />
-                    </div>
-
-                    <div className={styles.courses}>
-                        {descomplicaCourses.map((course) => (
-                            <div className={styles.course}>
-                                <div className={styles.circle}/>
-                                <span>{course}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                <div className={`${styles.plataform} ${styles.fiberschool}`}>
-                    <div className={styles.containerImage}>
-                        <img src={fiberschool}/>
-                    </div>
-                    <div className={styles.courses}>
-                        {fiberschoolCourses.map((course) => (
-                            <div className={styles.course}>
-                                <div className={styles.circle}/>
-                                <span>{course}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+            <div className={styles.filters}>
+                <label className={styles.search}>Pesquisar cursos
+                    <input type="search" value={query} onChange={event => setQuery(event.target.value)} />
+                </label>
+                <label>Instituição
+                    <select value={institution} onChange={event => setInstitution(event.target.value)}>
+                        <option value="">Todas</option>
+                        {institutions.map(name => <option key={name}>{name}</option>)}
+                    </select>
+                </label>
+                <label>Área
+                    <select value={area} onChange={event => setArea(event.target.value)}>
+                        <option value="">Todas</option>
+                        {areas.map(name => <option key={name}>{name}</option>)}
+                    </select>
+                </label>
+            </div>
+            <p className={styles.count} role="status">
+                {results.length === 0 ? "Nenhum curso encontrado." : results.length + (results.length === 1 ? " curso encontrado" : " cursos encontrados")}
+            </p>
+            <div className={styles.results} tabIndex={results.length ? 0 : undefined} role="region" aria-label="Resultados da busca">
+                {institutions.map(name => {
+                    const group = results.filter(course => course.institution === name);
+                    if (!group.length) return null;
+                    return (
+                        <section className={styles.group} key={name} aria-label={name}>
+                            <h3><img src={logos[name]} alt="" loading="lazy" decoding="async" />{name}</h3>
+                            <ul>
+                                {group.map(course => (
+                                    <li key={course.name}><span>{course.name}</span><small>{course.area}</small></li>
+                                ))}
+                            </ul>
+                        </section>
+                    );
+                })}
             </div>
         </dialog>
-    )
+    );
 }
-
-export default CoursesModal;

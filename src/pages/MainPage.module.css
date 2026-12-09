@@ -1,16 +1,4 @@
 #main {
-    display: flex;
-    flex-direction: column;
-    gap: 5rem;
-    width: 100%;
-    padding: 0rem 4.875rem 0rem 4.875rem;
-    
-}
-
-@media (max-width: 768px) {
-    
-    #main {
-        padding: 0rem 1rem 0rem 1rem;
-    }
-   
+    display: block;
+    overflow-x: clip;
 }
