@@ -1,5 +1,6 @@
 import styles from "./MainPage.module.css";
 import Hero from "@/sections/Hero/Hero.tsx";
+import Freelance from "@/sections/Freelance/Freelance.tsx";
 import Skills from "@/sections/Skills/Skills.tsx";
 import Projects from "@/sections/Projects/Projects.tsx";
 import Experiences from "@/sections/Experiences/Experiences.tsx";
@@ -10,6 +11,7 @@ function MainPage() {
     return(
         <main id={styles.main}>
             <Hero />
+            <Freelance />
             <Skills />
             <Projects />
             <Experiences />

@@ -1,32 +1,26 @@
 import styles from "./Degree.module.css";
 
 interface DegreeProps {
-    course: string,
-    inProgress: boolean,
-    institution: string,
-    description1: string,
-    description2?: string,
-    last: boolean
+    course: string;
+    institution: string;
+    period: string;
+    details?: string;
+    inProgress?: boolean;
+    logo: string;
 }
 
-function Degree(props: DegreeProps) {
+export default function Degree({ course, institution, period, details, inProgress, logo }: DegreeProps) {
     return (
-        <div className={props.last ? styles.degreeLast : styles.degree}>
-            <div className={styles.header}>
-                <span>{props.course}</span>
-                {props.inProgress ? <span>Em andamento</span> : null}
+        <article className={styles.degree} data-reveal>
+            <div className={styles.mark} aria-hidden>
+                <img src={logo} alt="" width="100" height="42" loading="lazy" decoding="async" />
             </div>
-            <p className={styles.institution}>{props.institution}</p>
-            {props.inProgress ? <span className={styles.description} >{props.description1}</span> : 
-                <span className={styles.description}>
-                    {props.description1} 
-                    <div className={styles.circle}/>
-                    {props.description2}
-                </span>
-            }
-
-        </div>
-    )
+            <div className={styles.copy}>
+                <h4>{course}</h4>
+                <p>{institution}</p>
+                <small>{period}</small>
+            </div>
+            {inProgress ? <span className="status">Em andamento</span> : details && <span className={styles.details}>{details}</span>}
+        </article>
+    );
 }
-
-export default Degree;

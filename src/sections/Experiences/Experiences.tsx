@@ -1,89 +1,65 @@
-import SectionBackground from "@/components/SectionBackground/SectionBackground.tsx";
+import SectionBackground from "@/components/SectionBackground/SectionBackground";
+import HeaderSection from "@/components/HeaderSection/HeaderSection";
+import Experience from "@/components/Experience/Experience";
 import styles from "./Experiences.module.css";
-import HeaderSection from "@/components/HeaderSection/HeaderSection.tsx";
-import {LuBadgeCheck} from "react-icons/lu";
-import Experience from "@/components/Experience/Experience.tsx";
 
-function Experiences() {
-    const experiences = [
-        {
-            company: "Rapid Fibra",
-            role: "Analista de Infraestrutura Pleno",
-            description: "Responsável por projetar, planejar e implementar a infraestrutura da rede, assegurando eficiência e confiabilidade nos serviços. Realizar o monitoramento contínuo e acompanhar o desempenho da rede para identificar e solucionar problemas de forma proativa. Além de propor e implementar melhorias visando a otimização e expansão da infraestrutura.",
-            skills: [
-                "Projetos FTTH",
-                "OLT Huawei",
-                "TCP/IP",
-                "Switches Huawei",
-                "Roteamento",
-                "IPv4/IPv6",
-                "Wi-Fi",
-                "Atendimento ao cliente"
-            ],
-            date: "DEZ/2023 - Atualmente"
-        },
-        {
-            company: "Occaffé",
-            role: "Barista",
-            description: "Responsável pelo preparo e montagem de bebidas quentes e geladas, à base de café ou não, seguindo padrões de qualidade, apresentação e atendimento ao cliente.",
-            skills: [
-                "Atendimento ao cliente",
-                "Barismo",
-                "Bebidas a base de café",
-                "Bebidas sem café"
-            ],
-            date: "JUN/2022 - NOV/2023"
-        },
-        {
-            company: "Rapid Fibra",
-            role: "Auxiliar de Estoque",
-            description: "Responsável pela organização e separação de materiais em estoque, além da higienização, etiquetagem, preparação e configuração básica de ONUs e roteadores para utilização e distribuição.",
-            skills: [
-                "Wi-Fi",
-                "Redes Óptica",
-                "GPON",
-                "Roteadores"
-            ],
-            date: "ABR/2020 - DEZ/2020"
-        }
-    ]
+const experiences = [
+    {
+        role: "Engenheiro de Software",
+        date: "Nov/2026 (aprox.) – Atual",
+        description: "Desenvolvimento de aplicações internas, definição de arquitetura, modelagem de dados, integrações e automação de processos, incluindo soluções com inteligência artificial.",
+        skills: ["C#", ".NET", "React", "APIs", "Arquitetura", "IA"],
+        current: true,
+    },
+    {
+        role: "Analista de Infraestrutura Pleno",
+        date: "Dez/2023 – Nov/2026 (aprox.)",
+        description: "Planejamento, implementação e manutenção de infraestrutura de redes, monitoramento de serviços e melhorias para otimizar as operações de telecomunicações.",
+        skills: ["FTTH", "OLT Huawei", "MikroTik", "TCP/IP", "Roteamento", "IPv4/IPv6"],
+    },
+];
 
+const milestones = [
+    { title: "Backend Development", subtitle: "Fundamentos, APIs e regras de negócio.", color: "#FFD0AD" },
+    { title: "Full Stack Development", subtitle: "Desenvolvimento de aplicações completas.", color: "#FFB17A" },
+    { title: "Infraestrutura & Telecom", subtitle: "Redes, infraestrutura e operações.", color: "#FF9345" },
+    { title: "Software Engineering", subtitle: "Atuação profissional atual.", phase: "current", color: "var(--accent)" },
+    { title: "AI Engineering", subtitle: "Em aprofundamento.", phase: "learning", color: "#D4D4D4" },
+];
+
+export default function Experiences() {
     return (
         <SectionBackground id="experiencia" className={styles.experiences}>
-            <div className={styles.introductionExperiences}>
-                <HeaderSection title="Experiência"
-                               subtitle="Um pouco da minha trajetória e do que construí ao longo do caminho"/>
-                <div className={styles.cardIntroduction}>
-                    <span className={styles.badge}><LuBadgeCheck/> 3+ ANOS DE EXPERIÊNCIA</span>
-                    <p>Evoluindo arquiteturas e
-                        resolvendo desafios
-                        complexos.</p>
-                    <div className={styles.departments}>
-                        <span className={styles.area}>Software</span>
-                        <span className={styles.area}>Telecom</span>
-                        <span className={styles.area}>Infra</span>
+            <HeaderSection index="05 / Trajetória profissional" title="Da rede ao" secondLine="software" subtitle="Uma evolução construída através da tecnologia, da infraestrutura à engenharia de software." />
+            <div className={styles.career}>
+                <aside className={styles.panel} aria-labelledby="career-title" data-reveal>
+                    <span className="eyebrow">Career Evolution</span>
+                    <h3 id="career-title"><span className={styles.number}>3<em>+</em></span> Anos em tecnologia</h3>
+                    <p className={styles.panelCopy}>Uma trajetória multidisciplinar, conectando software, infraestrutura e inteligência artificial.</p>
+                    <ol className={styles.milestones} data-career-milestones>
+                        {milestones.map(({ title, subtitle, phase }) => (
+                            <li key={title} data-phase={phase} aria-current={phase === "current" ? "step" : undefined}>
+                                <span className={styles.marker} aria-hidden />
+                                <span><strong>{title}</strong><small>{subtitle}</small></span>
+                            </li>
+                        ))}
+                    </ol>
+                    <div className={styles.track} aria-hidden data-career-track>
+                        {milestones.map(({ title, color }) => <i key={title} style={{ backgroundColor: color }} />)}
                     </div>
-                    <div className={styles.senorityProgress}>
-                        <div className={styles.senorityProgressText}>
-                            <span>SENORITY PROGRESS</span>
-                            <span>20%</span>
-                        </div>
-                        <div className={styles.progressBar}>
-                            <div className={styles.progress}/>
-                        </div>
-                    </div>
+                    <small className={styles.caption}>Evolução técnica e profissional</small>
+                </aside>
+                <div className={styles.timeline}>
+                    <ol>
+                        {experiences.map((entry, index) => (
+                            <li key={entry.role} className={styles.item} data-current={entry.current}>
+                                {index === 0 && <div className={styles.line} aria-hidden data-timeline-line />}
+                                <Experience company="Rapid Fibra" {...entry} />
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </div>
-            <div className={styles.containerExperiences}>
-                {experiences.map((experience) => (
-                    <div  className={styles.timelineItem}>
-                        <Experience company={experience.company} role={experience.role} description={experience.description}
-                                    skills={experience.skills} date={experience.date}/>   
-                    </div>
-                ))}
-            </div>
         </SectionBackground>
-    )
+    );
 }
-
-export default Experiences;

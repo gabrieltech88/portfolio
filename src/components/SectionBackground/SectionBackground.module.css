@@ -1,13 +1,9 @@
 .sectionBackground {
-    border-radius: var(--radius-16);
-    border: var(--border-primary);
-    background-color: var(--color-background-section);
-    padding: 3rem;
-    scroll-margin-top: 100px;
+    width: var(--content-width);
+    margin-inline: auto;
+    padding-block: 80px 65px;
+    border-top: var(--border-primary);
 }
-
-@media (max-width: 768px) { 
-    .sectionBackground {
-        padding: var(--spacing-24);
-    }
+@media (max-width: 760px) {
+    .sectionBackground { padding-block: 48px 36px; }
 }
